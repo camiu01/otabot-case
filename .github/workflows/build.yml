@@ -1,0 +1,38 @@
+name: Build & Verify OTABOT
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+
+      - name: Run distribution build
+        run: python build.py
+
+      - name: Verify generated file
+        run: test -f otabot_merged.scad || (echo "otabot_merged.scad was not generated!" && exit 1)
+
+      - name: Check every part is one connected body
+        run: python tests/test_no_floating.py --openscad openscad
+
+      - name: Upload merged SCAD artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: otabot_merged
+          path: otabot_merged.scad

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.echo
+*.deps
+desktop.ini
+Thumbs.db
+.foldermania*
+
+# Local reference mesh, not part of the project
+sportello-batteria-v2-amoled-1-8.stl
