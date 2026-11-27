@@ -33,9 +33,7 @@ upper_start = height - upper_step_height - top_step_height;
 epsilon = 0.001;
 // Each entry: [type, side, along_percent, height_percent, hole_d, border, thickness].
 // Add entries here to place multiple accessories; the list can also be set with -D.
-accessories = enable_keyring ? [["keyring", keyring_side, keyring_position,
-	keyring_height_position, keyring_hole_diameter, keyring_border,
-	keyring_thickness]] : [];
+// Defined in modules/head.scad, which resolves keyring_side = auto.
 
 assert(outer_width > 2 * corner_radius && outer_depth > 2 * corner_radius,
 	"Overall dimensions must exceed twice the corner radius.");

@@ -137,7 +137,7 @@ def test_robot_accessories(directory: Path) -> None:
 	"""
 	for feet, anchor in ((True, False), (False, True), (True, True)):
 		path = directory / f'robot-{feet}-{anchor}.stl'
-		render(path, ['enable_keyring=false',
+		render(path, ['enable_keyring=false', 'enable_petg_flex=true',
 			f'enable_robot_feet={str(feet).lower()}',
 			f'enable_cable_anchor={str(anchor).lower()}'], legacy=False)
 		mesh = validate(path, (53.4 if feet else 49.4, 41.8,
@@ -164,7 +164,7 @@ def test_petg_clips(directory: Path) -> None:
 	"""
 	for windows in (True, False):
 		path = directory / f'petg-{windows}.stl'
-		render(path, ['enable_keyring=false',
+		render(path, ['enable_keyring=false', 'enable_petg_flex=true',
 			f'enable_access_windows={str(windows).lower()}'], legacy=False)
 		mesh = validate(path, (49.4, 41.8, 17.504))
 		assert_connected(mesh)
@@ -196,7 +196,7 @@ if __name__ == '__main__':
 		assert not occupied_above_midpoint(mesh, (0.173, 0.271), 17)
 		assert occupied_above_midpoint(mesh, (0.173, 0.271), 0.5)
 		path = Path(directory) / 'waveshare-closed-sides.stl'
-		render(path, ['enable_keyring=false',
+		render(path, ['enable_keyring=false', 'enable_petg_flex=true',
 			'enable_access_windows=false'], legacy=False)
 		mesh = validate(path, (49.4, 41.8, 17.504))
 		assert_connected(mesh)
