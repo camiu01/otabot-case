@@ -11,6 +11,7 @@ variable, modules split by area, and a build script for a single-file bundle.
 | `main.scad` | Customizer variables and part dispatch. Open this file. |
 | `modules/bumper.scad` | Bumper geometry, retention steps, PETG clips, accessories. |
 | `modules/head.scad` | Head presets, outline shapes, ears, top accessory, cheeks, visor, cuts. |
+| `modules/styles.scad` | Seventeen sculpted styles (`tattico`, `crt`, `astro`, `neko`, `rugged`, `demone`, `mostro`, `steampunk`, `arcade`, `alieno`, `pinguino`, `gufo`, `latta`, `ninja`, `rana`, `corsa`, `cubo`) that redraw the whole shell exterior. |
 | `build.py` | Inlines the includes into `otabot_merged.scad`. |
 | `stampa/` | Exported printable parts with the default settings. |
 

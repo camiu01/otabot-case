@@ -21,7 +21,10 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parents[1] / 'main.scad'
 DEFAULT_EXE = r'C:\Program Files\OpenSCAD\openscad.exe'
 
-PRESETS = ['gatto', 'diavolo', 'coniglio', 'orsetto', 'mecha', 'astronauta', 'tv', 'punk', 'mecha_v', 'computer', 'pilota']
+PRESETS = ['gatto', 'diavolo', 'coniglio', 'orsetto', 'mecha', 'astronauta', 'tv', 'punk', 'mecha_v', 'computer', 'pilota',
+	'tattico', 'crt', 'astro', 'neko', 'rugged',
+	'demone', 'mostro', 'steampunk', 'arcade', 'alieno',
+	'pinguino', 'gufo', 'latta', 'ninja', 'rana', 'corsa', 'cubo']
 EARS = ['gatto', 'diavolo', 'coniglio', 'orso', 'antenne', 'volpe', 'topo', 'toro']
 TOPS = ['antenna', 'ciuffo', 'cresta', 'fiocco', 'corona', 'elica', 'cappello', 'germoglio', 'vfin']
 SHAPES = ['arrotondato', 'tondo', 'ottagonale', 'esagonale', 'tv', 'scudo']

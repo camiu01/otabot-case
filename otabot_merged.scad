@@ -14,93 +14,24 @@
 // Bodies use TABS for indentation.
 // ==============================================================================
 
-/* [Device clearance] */
-fit_clearance = 0.3;
+/* [Hidden] */
+// Curve resolution: fine enough to hide facets on rounded corners.
+$fa = 3;
+$fs = 0.4;
 
-/* [Walls and lower ring] */
-wall_thickness = 1.8;
-bottom_ring_height = 1.102;
-bottom_ring_thickness = 3;
-// Tangential extensions beyond the quarter-circle ends.
-corner_extension = 2.5;
-// The original +Y/-X corner has no extension along its X-facing wall.
-top_right_side_extension = 0;
-
-/* [Upper retention steps] */
-upper_step_height = 0.551;
-upper_step_thickness = 3.55;
-top_step_height = 0.551;
-top_step_thickness = 2.675;
-
-/* [PETG flexible retention] */
-enable_petg_flex = false;
-flex_root_thickness = 1.2;
-flex_tip_thickness = 0.9;
-flex_clip_width = 5;
-flex_clip_spacing = 16;
-flex_root_z = 2.5;
-flex_slot_width = 0.8;
-flex_hook_projection = 0.65;
-
-/* [Overall dimensions] */
-outer_width = 45.20 + 2 * (wall_thickness + fit_clearance);
-outer_depth = 37.60 + 2 * (wall_thickness + fit_clearance);
-height = bottom_ring_height + 15 + fit_clearance + upper_step_height + top_step_height;
-// shortcut: estimated body radius of 6.7 mm; measure the housing before final printing.
-corner_radius = 6.7 + wall_thickness + fit_clearance;
-
-/* [Side connections - user orientation] */
-// User orientation: top=-X, bottom=+X, left=-Y, right=+Y; Z remains height.
-connect_right = false;
-connect_left = false;
-connect_top = true;
-connect_bottom = true;
-
-/* [Rear closure] */
-// Rear is the broad XY face at Z=0, independent of the four named sides.
-close_back = true;
-back_thickness = 1.102;
-
-/* [Waveshare side access windows] */
-enable_access_windows = false;
-access_window_length = 30;
-access_window_height = 11.5;
-access_window_z = 2.5;
-access_window_offset = 0;
-
-/* [Keyring accessory] */
-enable_keyring = true; // the head shell gets a matching slot, so it still slides on
-keyring_side = "top"; // [top, bottom, left, right]
-keyring_position = 50; // [0:1:100]
-keyring_height_position = 75; // [0:1:100]
-keyring_hole_diameter = 6;
-keyring_border = 3;
-keyring_thickness = 4;
-
-/* [Robot desk accessories] */
-enable_robot_feet = false;
-foot_width = 8;
-foot_spacing = 14;
-foot_extension = 8;
-foot_drop = 4;
-enable_cable_anchor = false;
-
-/* [Resolution] */
-segments_per_quarter = 12; // [6:1:64]
-
-/* [Mochi Head - Enable & Colors] */
-
+/* [1. Start here - Style and Part] */
 // Fuse a robot head around the bumper (forehead, chin, cheeks, ears, pods, grille)
 enable_mochi_head = true;
 
-// Ready-made helmet style; "custom" uses the shape, ears, top accessory, cheeks and visor set below
-helmet_preset = "custom"; // [custom: Custom (use settings below), gatto: Cat, diavolo: Devil, coniglio: Bunny, orsetto: Teddy Bear, mecha: Mecha, astronauta: Astronaut, tv: Retro TV, punk: Punk, mecha_v: Mecha V-Fin, computer: Retro Computer, pilota: Racer Cap]
+// Head look. Sculpted styles redraw the whole shell; Classic ones combine the parts of section 3;
+// Custom uses section 3 as you set it
+helmet_preset = "custom"; // [custom: Custom - build your own with section 3, tattico: Sculpted - Tactical Mecha, crt: Sculpted - Retro CRT, astro: Sculpted - Astronaut, neko: Sculpted - Cyber-Cat, rugged: Sculpted - Rugged Field Case, demone: Sculpted - Demon, mostro: Sculpted - Little Monster, steampunk: Sculpted - Steampunk, arcade: Sculpted - Arcade Cabinet, alieno: Sculpted - Alien, pinguino: Sculpted - Penguin, gufo: Sculpted - Owl, latta: Sculpted - Tin Robot, ninja: Sculpted - Ninja, rana: Sculpted - Frog, corsa: Sculpted - Racing Helmet, cubo: Sculpted - Soft Cube with Cap, gatto: Classic - Cat, diavolo: Classic - Devil, coniglio: Classic - Bunny, orsetto: Classic - Teddy Bear, mecha: Classic - Mecha, astronauta: Classic - Astronaut, tv: Classic - Retro TV, punk: Classic - Punk, mecha_v: Classic - Mecha V-Fin, computer: Classic - Retro Computer, pilota: Classic - Racer Cap]
 
-// Head outline seen from the front (used when helmet_preset = custom)
-head_shape = "arrotondato"; // [arrotondato: Rounded Box, tondo: Round Capsule, ottagonale: Octagon, esagonale: Hexagon, tv: Retro TV (wide forehead), scudo: Shield (pointed chin)]
+// What to show or export (F6): assembled preview, bumper only, or head shell only (turned for printing)
+part = "all"; // [all: Assembled Preview, bumper: Bumper Only, head: Shell Only]
 
-// Corner chamfer for the octagon / point length for hexagon and shield (mm)
-shape_feature = 8.0; // [2.0:0.5:20.0]
+// Print head and bumper as two parts; the bumper (with the device) presses into the head from the rear
+head_separate = true;
 
 // Bumper color in OpenSCAD preview (F5)
 color_bumper = "#222222";
@@ -109,14 +40,214 @@ color_bumper = "#222222";
 color_head = "#D7263D";
 
 
-/* [Mochi Head - Two-Part Fit] */
+/* [2. Useful Accessories (on/off)] */
+enable_keyring = true; // the head shell gets a matching slot, so it still slides on
 
-// Print head and bumper as two parts; the bumper (with the device) presses into the head from the rear
-head_separate = true;
+// auto: top, or bottom when the head has a centred top accessory
+keyring_side = "auto"; // [auto, top, bottom, left, right]
 
-// Which part to export: assembled preview, bumper only, or head only (head is flipped face-down for printing)
-part = "all"; // [all: Assembled Preview, bumper: Bumper Only, head: Shell Only]
+// Captive 1/4"-20 nut in the chin: screws onto a tripod, selfie stick or phone clamp
+enable_tripod_nut = false;
 
+// Two keyhole slots in the rear of the chin, to hang the robot on screws in a wall
+enable_wall_keyholes = false;
+
+// Snap-in clip on the chin edge that holds the USB cable
+enable_cable_clip = false;
+
+// Tube beside the forehead for a stylus, pen or small flag
+enable_pen_holder = false;
+
+// Tilted wedge under the chin so the face leans back towards the driver
+enable_stand = false;
+
+// Pockets in the rear of forehead and chin for disc magnets (dashboard metal plate mount)
+enable_magnets = false;
+
+// Cut a USB-C access hole through the head
+enable_usb = true;
+
+// Head side carrying the USB-C hole
+usb_side = "right"; // [left: Left (-Y), right: Right (+Y), top: Top (-X), bottom: Bottom (+X)]
+
+// Text to engrave; empty = none
+label_text = "";
+
+// Where to engrave it
+label_position = "mento"; // [mento: Chin (front), fronte: Forehead (front), retro: Rear]
+
+enable_robot_feet = false;
+
+enable_cable_anchor = false;
+
+// Round hole in the closed rear to push the device out (off by default: it weakens the split hinge)
+enable_push_hole = false;
+
+// Cut the front frame (and the bumper lips under it) on both sides so the frame can flex open
+enable_split = true;
+
+
+/* [3. Custom Look (only with helmet_preset = custom)] */
+// Head outline seen from the front (used when helmet_preset = custom)
+head_shape = "arrotondato"; // [arrotondato: Rounded Box, tondo: Round Capsule, ottagonale: Octagon, esagonale: Hexagon, tv: Retro TV (wide forehead), scudo: Shield (pointed chin)]
+
+// Corner chamfer for the octagon / point length for hexagon and shield (mm)
+shape_feature = 8.0; // [2.0:0.5:20.0]
+
+// Outer corner radius of the head (mm)
+head_corner_radius = 12.0; // [2.0:0.5:25.0]
+
+// Ear / horn shape on top of the head
+ear_style = "gatto"; // [gatto: Cat Ears, diavolo: Curved Devil Horns, coniglio: Bunny Ears, orso: Round Bear Ears, antenne: Twin Antennas, volpe: Tall Fox Ears, topo: Big Mouse Ears, toro: Bull Horns, nessuno: Disabled]
+
+// Engrave the inner ear on cat, fox, bunny, bear and mouse ears
+ear_inner_detail = true;
+
+// Single centred accessory on top of the head, between the ears
+top_accessory = "nessuno"; // [nessuno: Disabled, antenna: Antenna with Ball, ciuffo: Hair Tuft, cresta: Mohawk Crest, fiocco: Bow, corona: Crown, elica: Propeller Cap, cappello: Top Hat, germoglio: Sprout, vfin: Mecha V-Fin]
+
+// Engrave blush marks beside the chin grille
+cheek_style = "nessuno"; // [nessuno: Disabled, cerchi: Round Dots, lineette: Blush Lines, baffi: Whiskers]
+
+// Sun visor above the screen window, against glare
+enable_visor = false;
+
+// Visor shape: flat strip, or a rounded cap brim; with the visor on, the shell prints rear-down
+visor_style = "berretto"; // [berretto: Rounded Cap Brim, piatta: Flat Strip]
+
+// Engrave grille slots below the window
+enable_grille = true;
+
+// Grille look: horizontal lines, or a retro disk-drive slot with a small light
+grille_style = "righe"; // [righe: Horizontal Lines, floppy: Disk-Drive Slot, manopole: TV Knobs]
+
+// Add the headphone-like pods on both sides (they cover the side openings)
+enable_pods = false;
+
+// Rounded dome on top of the head, like a cap crown
+enable_dome = false;
+
+// Scoop jaw under the face, flaring forwards
+enable_jaw = false;
+
+// Swept fins at the top rear corners
+enable_wings = false;
+
+
+/* [Advanced - Device clearance] */
+fit_clearance = 0.3;
+
+
+/* [Advanced - Walls and lower ring] */
+wall_thickness = 1.8;
+
+bottom_ring_height = 1.102;
+
+bottom_ring_thickness = 3;
+
+// Tangential extensions beyond the quarter-circle ends.
+corner_extension = 2.5;
+
+// The original +Y/-X corner has no extension along its X-facing wall.
+top_right_side_extension = 0;
+
+
+/* [Advanced - Upper retention steps] */
+upper_step_height = 0.551;
+
+upper_step_thickness = 3.55;
+
+top_step_height = 0.551;
+
+top_step_thickness = 2.675;
+
+
+/* [Advanced - PETG flexible retention] */
+enable_petg_flex = false;
+
+flex_root_thickness = 1.2;
+
+flex_tip_thickness = 0.9;
+
+flex_clip_width = 5;
+
+flex_clip_spacing = 16;
+
+flex_root_z = 2.5;
+
+flex_slot_width = 0.8;
+
+flex_hook_projection = 0.65;
+
+
+/* [Advanced - Overall dimensions] */
+outer_width = 45.20 + 2 * (wall_thickness + fit_clearance);
+
+outer_depth = 37.60 + 2 * (wall_thickness + fit_clearance);
+
+height = bottom_ring_height + 15 + fit_clearance + upper_step_height + top_step_height;
+
+// shortcut: estimated body radius of 6.7 mm; measure the housing before final printing.
+corner_radius = 6.7 + wall_thickness + fit_clearance;
+
+
+/* [Advanced - Side connections - user orientation] */
+// User orientation: top=-X, bottom=+X, left=-Y, right=+Y; Z remains height.
+connect_right = false;
+
+connect_left = false;
+
+connect_top = true;
+
+connect_bottom = true;
+
+
+/* [Advanced - Rear closure] */
+// Rear is the broad XY face at Z=0, independent of the four named sides.
+close_back = true;
+
+back_thickness = 1.102;
+
+
+/* [Advanced - Waveshare side access windows] */
+enable_access_windows = false;
+
+access_window_length = 30;
+
+access_window_height = 11.5;
+
+access_window_z = 2.5;
+
+access_window_offset = 0;
+
+
+/* [Advanced - Keyring accessory] */
+keyring_position = 50; // [0:1:100]
+
+keyring_height_position = 75; // [0:1:100]
+
+keyring_hole_diameter = 6;
+
+keyring_border = 3;
+
+keyring_thickness = 4;
+
+
+/* [Advanced - Robot desk accessories] */
+foot_width = 8;
+
+foot_spacing = 14;
+
+foot_extension = 8;
+
+foot_drop = 4;
+
+
+/* [Advanced - Resolution] */
+segments_per_quarter = 12; // [6:1:64]
+
+
+/* [Advanced - Two-Part Fit] */
 // Gap between the bumper and the head cavity (mm)
 head_fit_clearance = 0.2; // [0.0:0.05:0.6]
 
@@ -151,8 +282,7 @@ snap_catch = 0.7; // [0.3:0.1:1.5]
 snap_hook_height = 1.6; // [0.8:0.1:3.0]
 
 
-/* [Mochi Head - Size] */
-
+/* [Advanced - Size] */
 // Extra head material above the screen, the forehead (mm)
 head_margin_top = 8.0; // [0.0:0.5:25.0]
 
@@ -177,15 +307,17 @@ head_wall = 2.0; // [1.2:0.1:4.0]
 // Front plate thickness above the screen plane (mm)
 head_front_thickness = 2.5; // [1.0:0.1:6.0]
 
-// Outer corner radius of the head (mm)
-head_corner_radius = 12.0; // [2.0:0.5:25.0]
+// Rounding on the front outer edge (mm)
+head_front_chamfer = 2.5; // [0.0:0.1:4.0]
 
-// Chamfer on the front outer edge (mm)
-head_front_chamfer = 1.5; // [0.0:0.1:4.0]
+// Chamfer on the rear outer edge, also limits elephant foot when printed rear-down (mm)
+head_rear_chamfer = 0.8; // [0.0:0.1:2.0]
+
+// Corner radius of ears and top accessories (mm)
+ear_rounding = 1.0; // [0.0:0.1:3.0]
 
 
-/* [Mochi Head - Screen Window] */
-
+/* [Advanced - Screen Window] */
 // Window width along Y; default = bumper cavity, device passes through (mm)
 window_width = 38.2; // [10.0:0.1:45.0]
 
@@ -202,11 +334,7 @@ window_offset_up = 0.0; // [-10.0:0.1:10.0]
 window_bevel = 1.5; // [0.0:0.1:4.0]
 
 
-/* [Mochi Head - Opening Split] */
-
-// Cut the front frame (and the bumper lips under it) on both sides so the frame can flex open
-enable_split = true;
-
+/* [Advanced - Opening Split] */
 // Cut depth from the front face backwards; 0 = frame plus bumper lips (mm)
 split_depth = 0.0; // [0.0:0.5:25.0]
 
@@ -217,11 +345,7 @@ split_width = 1.5; // [0.5:0.1:4.0]
 split_offset_up = 0.0; // [-15.0:0.5:15.0]
 
 
-/* [Mochi Head - Rear Push Hole] */
-
-// Round hole in the closed rear to push the device out (off by default: it weakens the split hinge)
-enable_push_hole = false;
-
+/* [Advanced - Rear Push Hole] */
 // Push hole diameter (mm)
 push_hole_diameter = 20.0; // [8.0:0.5:30.0]
 
@@ -229,11 +353,7 @@ push_hole_diameter = 20.0; // [8.0:0.5:30.0]
 push_hole_offset_up = 0.0; // [-15.0:0.5:15.0]
 
 
-/* [Mochi Head - Ears] */
-
-// Ear / horn shape on top of the head
-ear_style = "gatto"; // [gatto: Cat Ears, diavolo: Curved Devil Horns, coniglio: Bunny Ears, orso: Round Bear Ears, antenne: Twin Antennas, volpe: Tall Fox Ears, topo: Big Mouse Ears, toro: Bull Horns, nessuno: Disabled]
-
+/* [Advanced - Ears] */
 // Ear height above the forehead (mm)
 ear_height = 11.0; // [3.0:0.5:25.0]
 
@@ -250,11 +370,7 @@ ear_spacing = 24.0; // [10.0:0.5:50.0]
 ear_tilt = 12; // [0:1:45]
 
 
-/* [Mochi Head - Top Accessory] */
-
-// Single centred accessory on top of the head, between the ears
-top_accessory = "nessuno"; // [nessuno: Disabled, antenna: Antenna with Ball, ciuffo: Hair Tuft, cresta: Mohawk Crest, fiocco: Bow, corona: Crown, elica: Propeller Cap, cappello: Top Hat, germoglio: Sprout, vfin: Mecha V-Fin]
-
+/* [Advanced - Top Accessory] */
 // Accessory height above the forehead (mm)
 top_height = 10.0; // [3.0:0.5:25.0]
 
@@ -265,17 +381,12 @@ top_width = 10.0; // [3.0:0.5:30.0]
 top_depth = 6.0; // [2.0:0.5:25.0]
 
 
-/* [Mochi Head - Bumper Keyring Slot] */
-
+/* [Advanced - Bumper Keyring Slot] */
 // Clearance around the bumper keyring eyelet inside the head shell (mm)
 keyring_slot_clearance = 0.5; // [0.2:0.1:1.5]
 
 
-/* [Mochi Head - Cheeks] */
-
-// Engrave blush marks beside the chin grille
-cheek_style = "nessuno"; // [nessuno: Disabled, cerchi: Round Dots, lineette: Blush Lines]
-
+/* [Advanced - Cheeks] */
 // Cheek mark size (mm)
 cheek_size = 5.0; // [2.0:0.5:10.0]
 
@@ -286,14 +397,7 @@ cheek_gap = 3.0; // [0.5:0.5:15.0]
 cheek_depth = 0.8; // [0.2:0.1:2.0]
 
 
-/* [Mochi Head - Visor] */
-
-// Sun visor above the screen window, against glare
-enable_visor = false;
-
-// Visor shape: flat strip, or a rounded cap brim; with the visor on, the shell prints rear-down
-visor_style = "berretto"; // [berretto: Rounded Cap Brim, piatta: Flat Strip]
-
+/* [Advanced - Visor] */
 // Downward tilt of the cap brim (degrees)
 visor_tilt = 12; // [0:1:35]
 
@@ -310,25 +414,15 @@ visor_thickness = 4.0; // [1.0:0.1:8.0]
 visor_overhang = 0.0; // [-10.0:0.5:10.0]
 
 
-/* [Mochi Head - Racer Parts] */
-
-// Rounded dome on top of the head, like a cap crown
-enable_dome = false;
-
+/* [Advanced - Racer Parts] */
 // Dome height above the forehead (mm)
 dome_height = 7.0; // [2.0:0.5:20.0]
-
-// Scoop jaw under the face, flaring forwards
-enable_jaw = false;
 
 // How far the jaw sticks out in front of the face (mm)
 jaw_depth = 7.0; // [2.0:0.5:20.0]
 
 // Jaw height on the face, from the chin edge upwards (mm)
 jaw_height = 9.0; // [3.0:0.5:20.0]
-
-// Swept fins at the top rear corners
-enable_wings = false;
 
 // Fin height above the forehead (mm)
 wing_height = 9.0; // [3.0:0.5:20.0]
@@ -337,11 +431,32 @@ wing_height = 9.0; // [3.0:0.5:20.0]
 wing_length = 12.0; // [4.0:0.5:25.0]
 
 
-/* [Mochi Head - Dashboard Stand] */
+/* [Advanced - Extra Accessories] */
+// Screw head diameter the keyholes accept (mm)
+keyhole_head_diameter = 7.0; // [5.0:0.1:9.0]
 
-// Tilted wedge under the chin so the face leans back towards the driver
-enable_stand = false;
+// Screw shank diameter (mm)
+keyhole_shank_diameter = 3.6; // [2.5:0.1:5.0]
 
+// Cable diameter the clip grips (mm)
+cable_clip_diameter = 4.0; // [2.5:0.1:7.0]
+
+// Inner diameter of the tube (mm)
+pen_holder_diameter = 8.5; // [4.0:0.5:14.0]
+
+
+/* [Advanced - Tripod Mount] */
+// Nut size across flats (mm); 1/4"-20 nuts are 11.1
+tripod_nut_flats = 11.4; // [8.0:0.1:14.0]
+
+// Nut thickness plus clearance (mm)
+tripod_nut_thickness = 5.8; // [3.0:0.1:8.0]
+
+// Screw hole diameter (mm)
+tripod_screw_diameter = 6.8; // [4.0:0.1:8.0]
+
+
+/* [Advanced - Dashboard Stand] */
 // Backward lean of the face (degrees)
 stand_tilt = 12; // [0:1:30]
 
@@ -355,11 +470,7 @@ stand_width = 30.0; // [10.0:0.5:60.0]
 stand_pad_recess = 0.6; // [0.0:0.1:2.0]
 
 
-/* [Mochi Head - Magnet Mount] */
-
-// Pockets in the rear of forehead and chin for disc magnets (dashboard metal plate mount)
-enable_magnets = false;
-
+/* [Advanced - Magnet Mount] */
 // Magnet diameter (mm)
 magnet_diameter = 6.0; // [3.0:0.5:15.0]
 
@@ -370,14 +481,7 @@ magnet_height = 3.0; // [1.0:0.5:6.0]
 magnet_clearance = 0.15; // [0.0:0.05:0.5]
 
 
-/* [Mochi Head - Engraved Label] */
-
-// Text to engrave; empty = none
-label_text = "";
-
-// Where to engrave it
-label_position = "mento"; // [mento: Chin (front), fronte: Forehead (front), retro: Rear]
-
+/* [Advanced - Engraved Label] */
 // Text height (mm)
 label_size = 4.0; // [2.0:0.5:12.0]
 
@@ -388,11 +492,7 @@ label_depth = 0.6; // [0.2:0.1:1.5]
 label_font = "Liberation Sans:style=Bold";
 
 
-/* [Mochi Head - Side Pods] */
-
-// Add the headphone-like pods on both sides (they cover the side openings)
-enable_pods = false;
-
+/* [Advanced - Side Pods] */
 // Pod outer diameter (mm)
 pod_diameter = 20.0; // [8.0:0.5:35.0]
 
@@ -406,14 +506,7 @@ pod_sides = 8; // [6:Hexagon, 8:Octagon, 12:Dodecagon, 64:Round]
 pod_offset_up = 0.0; // [-15.0:0.5:15.0]
 
 
-/* [Mochi Head - Chin Grille] */
-
-// Engrave grille slots below the window
-enable_grille = true;
-
-// Grille look: horizontal lines, or a retro disk-drive slot with a small light
-grille_style = "righe"; // [righe: Horizontal Lines, floppy: Disk-Drive Slot]
-
+/* [Advanced - Chin Grille] */
 // Number of slots
 grille_slots = 3; // [1:1:8]
 
@@ -433,14 +526,7 @@ grille_depth = 1.0; // [0.2:0.1:2.5]
 grille_margin = 2.0; // [0.5:0.5:10.0]
 
 
-/* [Mochi Head - USB-C Cutout] */
-
-// Cut a USB-C access hole through the head
-enable_usb = true;
-
-// Head side carrying the USB-C hole
-usb_side = "right"; // [left: Left (-Y), right: Right (+Y), top: Top (-X), bottom: Bottom (+X)]
-
+/* [Advanced - USB-C Cutout] */
 // Cutout width (mm)
 usb_width = 10.0; // [6.0:0.5:20.0]
 
@@ -452,7 +538,6 @@ usb_offset = 0.0; // [-25.0:0.5:25.0]
 
 // Cutout centre height measured from the rear, Z=0 (mm)
 usb_z = 8.0; // [2.0:0.5:20.0]
-
 
 /* [Hidden] */
 
@@ -489,9 +574,7 @@ upper_start = height - upper_step_height - top_step_height;
 epsilon = 0.001;
 // Each entry: [type, side, along_percent, height_percent, hole_d, border, thickness].
 // Add entries here to place multiple accessories; the list can also be set with -D.
-accessories = enable_keyring ? [["keyring", keyring_side, keyring_position,
-	keyring_height_position, keyring_hole_diameter, keyring_border,
-	keyring_thickness]] : [];
+// Defined in modules/head.scad, which resolves keyring_side = auto.
 
 assert(outer_width > 2 * corner_radius && outer_depth > 2 * corner_radius,
 	"Overall dimensions must exceed twice the corner radius.");
@@ -762,13 +845,16 @@ module bumper_with_accessories() {
 /* ---------- Mochi head ---------- */
 // Preset table: [name, shape, ears, top accessory, cheeks, visor].
 helmet_presets = [
-	["gatto",      "arrotondato", "gatto",    "nessuno", "cerchi",   false],
-	["diavolo",    "scudo",       "diavolo",  "nessuno", "lineette", false],
+	["gatto",      "arrotondato", "gatto",    "nessuno", "baffi",    false],
+	["diavolo",    "scudo",       "diavolo",  "nessuno", "lineette", false,
+		[10, 4, 1.5, "righe"]],
 	["coniglio",   "tondo",       "coniglio", "nessuno", "cerchi",   false],
-	["orsetto",    "tondo",       "orso",     "nessuno", "cerchi",   false],
+	["orsetto",    "tondo",       "orso",     "nessuno", "cerchi",   false,
+		[14, 12, 1.5, "righe"]],
 	["mecha",      "ottagonale",  "antenne",  "cresta",  "nessuno",  true],
 	["astronauta", "tondo",       "nessuno",  "antenna", "nessuno",  true],
-	["tv",         "tv",          "antenne",  "nessuno", "nessuno",  false],
+	["tv",         "tv",          "antenne",  "nessuno", "nessuno",  false,
+		[16, 5, 2.5, "manopole"]],
 	["punk",       "esagonale",   "nessuno",  "cresta",  "lineette", false],
 	// Generic anime-mecha head: octagon, V-fin crest, visor and cheek vents.
 	["mecha_v",    "ottagonale",  "nessuno",  "vfin",    "lineette", true],
@@ -777,14 +863,39 @@ helmet_presets = [
 		[18, 4, 3.5, "floppy"]],
 	// Racer cap: domed crown, cap brim, forward scoop jaw and rear fins.
 	["pilota",     "arrotondato", "nessuno",  "nessuno", "nessuno",  true,
-		[12, 12, 1.5, "righe", true, true, true]]];
+		[12, 12, 1.5, "righe", true, true, true]],
+	// Sculpted styles: the whole exterior comes from modules/styles.scad.
+	["tattico",    "ottagonale",  "nessuno",  "nessuno", "nessuno",  false, [12, 3, 1.5, "righe"]],
+	["crt",        "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [16, 4, 3.5, "righe"]],
+	["astro",      "tondo",       "nessuno",  "nessuno", "nessuno",  false, [12, 12, 1.5, "righe"]],
+	["neko",       "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [12, 8, 1.2, "righe"]],
+	["rugged",     "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [14, 3, 1.5, "righe"]],
+	["demone",     "scudo",       "nessuno",  "nessuno", "nessuno",  false, [12, 3, 1.5, "righe"]],
+	["mostro",     "tondo",       "nessuno",  "nessuno", "nessuno",  false, [12, 14, 1.2, "righe"]],
+	["steampunk",  "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [14, 4, 1.5, "righe"]],
+	["arcade",     "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [16, 2, 2.0, "righe"]],
+	["alieno",     "tondo",       "nessuno",  "nessuno", "nessuno",  false, [10, 12, 1.4, "righe"]],
+	["pinguino",   "tondo",       "nessuno",  "nessuno", "nessuno",  false, [12, 12, 1.5, "righe"]],
+	["gufo",       "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [12, 6, 1.5, "righe"]],
+	["latta",      "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [14, 2, 1.5, "righe"]],
+	["ninja",      "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [12, 4, 1.2, "righe"]],
+	["rana",       "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [14, 10, 1.2, "righe"]],
+	["corsa",      "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [12, 12, 1.4, "righe"]],
+	["cubo",       "arrotondato", "nessuno",  "nessuno", "nessuno",  false, [14, 13, 2.0, "righe"]]];
 preset_row = [for (p = helmet_presets) if (p[0] == helmet_preset) p];
 use_preset = len(preset_row) > 0;
 e_shape = use_preset ? preset_row[0][1] : head_shape;
 e_ear = use_preset ? preset_row[0][2] : ear_style;
 e_top_wanted = use_preset ? preset_row[0][3] : top_accessory;
+// auto: keyring on top, or at the bottom when a centred top accessory would be cut by it.
+e_keyring_side = keyring_side != "auto" ? keyring_side
+	: enable_mochi_head && ((e_top_wanted != "nessuno" && e_top_wanted != "vfin") || helmet_preset == "latta" || helmet_preset == "corsa" || helmet_preset == "cubo")
+		? "bottom" : "top";
+accessories = enable_keyring ? [["keyring", e_keyring_side, keyring_position,
+	keyring_height_position, keyring_hole_diameter, keyring_border,
+	keyring_thickness]] : [];
 // Half width of the keyring notch when the bumper keyring sits on top, else 0.
-top_keyring_half = enable_keyring && keyring_side == "top"
+top_keyring_half = enable_keyring && e_keyring_side == "top"
 	? keyring_hole_diameter / 2 + keyring_border + keyring_slot_clearance + 0.5 : 0;
 // A centred top accessory would be cut by the keyring notch; only the V-fin goes around it.
 top_blocked = top_keyring_half > 0 && e_top_wanted != "nessuno" && e_top_wanted != "vfin";
@@ -853,12 +964,31 @@ module head_outline() {
 		head_rrect(head_x, head_y, e_corner_radius);
 }
 
+/**
+ * Extrude a 2D shape h tall with a quarter-round top edge of radius r, built from thin
+ * inset slabs so concave shapes (horns, crests) keep their outline.
+ */
+module rounded_extrude(h, r) {
+	rr = min(r, h);
+	steps = 6;
+	linear_extrude(h - rr + epsilon) children();
+	if (rr > 0)
+		for (i = [1 : steps]) let(a0 = 90 * (i - 1) / steps, a1 = 90 * i / steps)
+			translate([0, 0, h - rr + rr * sin(a0)])
+				linear_extrude(rr * (sin(a1) - sin(a0)) + epsilon)
+					offset(delta = -rr * (1 - cos(a1))) children();
+}
+
 module head_solid() {
+	// Quarter-round front edge (stacked slices, hulled) and a small rear chamfer.
+	r = head_front_chamfer; c = head_rear_chamfer; z0 = -head_rear_ext;
+	steps = r > 0 ? 8 : 0;
 	translate([head_cx, 0, 0]) hull() {
-		translate([0, 0, -head_rear_ext])
-			linear_extrude(head_front - head_front_chamfer + head_rear_ext) head_outline();
-		translate([0, 0, head_front - epsilon]) linear_extrude(epsilon)
-			offset(delta = -head_front_chamfer) head_outline();
+		translate([0, 0, z0]) linear_extrude(epsilon) offset(delta = -c) head_outline();
+		translate([0, 0, z0 + c]) linear_extrude(head_front - r - z0 - c) head_outline();
+		for (i = [1:1:steps]) let(a = 90 * i / steps)
+			translate([0, 0, head_front - r + r * sin(a) - epsilon]) linear_extrude(epsilon)
+				offset(delta = -r * (1 - cos(a))) head_outline();
 	}
 }
 
@@ -925,6 +1055,18 @@ module head_grille() {
 			head_rrect(2.0, window_width * 0.45, 0.6);
 		translate([xc, -window_width / 3, head_front - 0.8]) linear_extrude(1.8)
 			head_rrect(2.0, 3.0, 0.4);
+	} else if (e_grille_style == "manopole") {
+		// Retro TV chin: two round tuning knobs (engraved rings with a pointer) and a speaker slot.
+		xc = (-window_offset_up + window_height / 2 + e_window_bevel + head_cx + head_x / 2) / 2;
+		d = min(7, (head_cx + head_x / 2 - xc) * 1.2);
+		for (y = [-window_width / 3, window_width / 3])
+			translate([xc, y, head_front - 0.8]) linear_extrude(1.8) {
+				difference() { circle(d = d); circle(d = d - 1.6); }
+				translate([-d / 2 + 0.8, -0.4]) square([d / 2 - 0.8, 0.8]);
+			}
+		for (i = [-1 : 1])
+			translate([xc + i * 2, 0, head_front - 0.8]) linear_extrude(1.8)
+				head_rrect(1.0, window_width / 4, 0.5);
 	} else
 		head_grille_lines();
 }
@@ -940,6 +1082,10 @@ module head_grille_lines() {
 
 // One ear: base on X=0 along Y, tip pointing up (-X).
 module ear_profile() {
+	offset(r = ear_rounding) offset(delta = -ear_rounding) ear_profile_raw();
+}
+
+module ear_profile_raw() {
 	if (e_ear == "gatto")
 		polygon([[0, -ear_base / 2], [0, ear_base / 2],
 			[-ear_height, ear_base * 0.15], [-ear_height * 0.9, -ear_base * 0.1]]);
@@ -951,17 +1097,17 @@ module ear_profile() {
 				[-ear_height * t, -ear_base / 2 * (1 - t) + ear_base * 0.35 * t * t]]));
 	else if (e_ear == "coniglio")
 		// Bunny ears are twice as tall as the other styles.
-		translate([-ear_height, 0]) scale([ear_height, ear_base / 3]) circle(1, $fn = 48);
+		translate([-ear_height, 0]) scale([ear_height, ear_base / 3]) circle(1);
 	else if (e_ear == "orso")
-		translate([-ear_base * 0.35, 0]) circle(d = ear_base, $fn = 48);
+		translate([-ear_base * 0.35, 0]) circle(d = ear_base);
 	else if (e_ear == "antenne") {
 		translate([-ear_height, -ear_base / 8]) square([ear_height, ear_base / 4]);
-		translate([-ear_height, 0]) circle(d = ear_base / 2, $fn = 32);
+		translate([-ear_height, 0]) circle(d = ear_base / 2);
 	} else if (e_ear == "volpe")
 		// Taller and narrower-tipped than the cat ear.
 		polygon([[0, -ear_base / 2], [0, ear_base / 2], [-ear_height * 1.35, ear_base * 0.05]]);
 	else if (e_ear == "topo")
-		translate([-ear_base * 0.5, 0]) circle(d = ear_base * 1.3, $fn = 48);
+		translate([-ear_base * 0.5, 0]) circle(d = ear_base * 1.3);
 	else if (e_ear == "toro")
 		// Short horn that sweeps outwards more than the devil horn.
 		polygon(concat(
@@ -978,11 +1124,12 @@ ear_half_width = e_ear == "topo" ? ear_base * 0.65 : ear_base / 2;
 top_width_eff = e_ear == "nessuno" ? top_width
 	: min(top_width, ear_spacing - 2 * ear_half_width - 2);
 
+// No corner rounding here: it would erode the thin stems of bow, propeller and sprout.
 module top_profile() {
 	h = top_height; w = top_width_eff;
 	if (e_top == "antenna") {
 		translate([-h, -w / 8]) square([h, w / 4]);
-		translate([-h, 0]) circle(d = w / 2, $fn = 32);
+		translate([-h, 0]) circle(d = w / 2);
 	} else if (e_top == "ciuffo")
 		polygon([[0, -w / 2], [-h * 0.6, -w / 2], [-h * 0.35, -w / 6], [-h, 0],
 			[-h * 0.45, w / 6], [-h * 0.7, w / 2], [0, w / 2]]);
@@ -994,16 +1141,16 @@ module top_profile() {
 		// Two wings joined by a round knot on a short stem.
 		translate([-h / 2, -w / 10]) square([h / 2, w / 5]);
 		for (s = [-1, 1]) polygon([[-h / 2, 0], [-h, s * w / 2], [-h * 0.15, s * w / 2]]);
-		translate([-h / 2, 0]) circle(d = w / 3, $fn = 32);
+		translate([-h / 2, 0]) circle(d = w / 3);
 	} else if (e_top == "corona") {
 		polygon([[0, -w / 2], [-h * 0.85, -w / 2], [-h * 0.5, -w / 6], [-h * 0.85, 0],
 			[-h * 0.5, w / 6], [-h * 0.85, w / 2], [0, w / 2]]);
-		for (y = [-w / 2 + w / 12, 0, w / 2 - w / 12]) translate([-h * 0.85, y]) circle(d = w / 6, $fn = 24);
+		for (y = [-w / 2 + w / 12, 0, w / 2 - w / 12]) translate([-h * 0.85, y]) circle(d = w / 6);
 	} else if (e_top == "elica") {
 		// Stem, hub and a flat two-blade propeller.
 		translate([-h * 0.75, -w / 12]) square([h * 0.75, w / 6]);
-		translate([-h * 0.8, 0]) scale([h * 0.12, w / 2]) circle(1, $fn = 48);
-		translate([-h * 0.8, 0]) circle(d = w / 4, $fn = 32);
+		translate([-h * 0.8, 0]) scale([h * 0.12, w / 2]) circle(1);
+		translate([-h * 0.8, 0]) circle(d = w / 4);
 	} else if (e_top == "cappello") {
 		translate([-h * 0.15, -w / 2]) square([h * 0.15, w]);
 		translate([-h, -w * 0.3]) square([h, w * 0.6]);
@@ -1023,14 +1170,14 @@ module top_profile() {
 	} else if (e_top == "germoglio") {
 		translate([-h * 0.65, -w / 16]) square([h * 0.65, w / 8]);
 		for (s = [-1, 1])
-			translate([-h * 0.7, s * w / 4]) rotate(s * 35) scale([h * 0.2, w / 4]) circle(1, $fn = 32);
+			translate([-h * 0.7, s * w / 4]) rotate(s * 35) scale([h * 0.2, w / 4]) circle(1);
 	}
 }
 
 module head_top_accessory() {
 	if (e_top != "nessuno")
 		translate([top_at(0) + 1.5, 0, head_front - top_depth])
-			linear_extrude(top_depth) {
+			rounded_extrude(top_depth, ear_rounding) {
 				top_profile();
 				translate([0, -top_width_eff / 2]) square([ear_root, top_width_eff]);
 			}
@@ -1044,7 +1191,11 @@ module head_cheeks() {
 		for (s = [-1, 1])
 			translate([x, s * y, head_front - cheek_depth])
 				linear_extrude(cheek_depth + 1)
-					if (e_cheek == "cerchi") circle(d = cheek_size, $fn = 32);
+					if (e_cheek == "cerchi") circle(d = cheek_size);
+					else if (e_cheek == "baffi")
+						// Three whiskers fanning outwards from the muzzle.
+						for (a = [-18, 0, 18]) translate([0, -s * cheek_size / 2]) rotate(s * a)
+							translate([0, s * cheek_size * 1.1]) head_rrect(cheek_size / 7, cheek_size * 2.2, cheek_size / 14);
 					else for (i = [-1 : 1])
 						translate([0, i * cheek_size / 3]) rotate(30)
 							square([cheek_size, cheek_size / 8], center = true);
@@ -1142,7 +1293,7 @@ module head_ears() {
 	if (e_ear != "nessuno")
 		for (s = [-1, 1])
 			translate([top_at(s * ear_spacing / 2) + 1.5, s * ear_spacing / 2, head_front - ear_depth])
-				linear_extrude(ear_depth) {
+				rounded_extrude(ear_depth, ear_rounding) {
 					rotate(-s * ear_tilt) mirror([0, s < 0 ? 1 : 0]) ear_profile();
 					hull() {
 						rotate(-s * ear_tilt) mirror([0, s < 0 ? 1 : 0])
@@ -1153,6 +1304,93 @@ module head_ears() {
 						translate([0, -ear_base / 2]) square([ear_root, ear_base]);
 					}
 				}
+}
+
+/** Inner-ear engraving on the front face of the ears that have one. */
+module head_ear_inner() {
+	inset = ear_rounding + 1.2;
+	if (ear_inner_detail && len([for (e = ["gatto", "volpe", "coniglio", "orso", "topo"]) if (e == e_ear) e]) > 0)
+		for (s = [-1, 1])
+			translate([top_at(s * ear_spacing / 2) + 1.5, s * ear_spacing / 2, head_front - 0.8])
+				linear_extrude(1.8) rotate(-s * ear_tilt) mirror([0, s < 0 ? 1 : 0])
+					intersection() {
+						offset(delta = -inset) ear_profile();
+						// Stay on the ear, clear of the forehead.
+						translate([-100, -50]) square([100 - 1.5 - inset, 100]);
+					}
+}
+
+/**
+ * Captive tripod nut in the chin: the nut slides in from the rear through a channel
+ * before the bumper goes in, and the screw enters from the chin face.
+ */
+module head_tripod_nut() {
+	xb = head_cx + head_x / 2;
+	wall = 2.4;
+	xn = xb - wall - tripod_nut_thickness / 2;
+	zn = head_front / 2;
+	assert(e_margin_bottom >= tripod_nut_thickness + wall + 1,
+		"Tripod nut needs head_margin_bottom of at least nut thickness + 3.4 mm.");
+	assert(!enable_stand, "Tripod nut and dashboard stand both use the chin: enable only one.");
+	// Hex across flats along Z, so a flat faces the rear channel.
+	hull() for (z = [zn, -head_rear_ext - 1])
+		translate([xn, 0, z]) rotate([0, 90, 0])
+			cylinder(d = tripod_nut_flats / cos(30), h = tripod_nut_thickness, center = true, $fn = 6);
+	translate([xn, 0, zn]) rotate([0, 90, 0])
+		cylinder(d = tripod_screw_diameter, h = 2 * (wall + tripod_nut_thickness) + 2, center = true);
+}
+
+/**
+ * Keyhole slots in the rear of the chin: the screw head enters at the chin side and
+ * slides up into an undercut pocket. Two of them, clear of the centred snap tab.
+ */
+module head_wall_keyholes() {
+	xb = head_cx + head_x / 2;
+	xh = (outer_width / 2 + head_fit_clearance + xb) / 2 + 1.5;
+	slide = 3;
+	z0 = -head_rear_ext;
+	assert(xb - outer_width / 2 >= keyhole_head_diameter + 4,
+		"Wall keyholes need a chin margin at least the screw head plus 4 mm.");
+	for (s = [-1, 1]) translate([0, s * head_y / 4, 0]) {
+		// Entry hole for the screw head.
+		translate([xh, 0, z0 - 1]) cylinder(d = keyhole_head_diameter, h = 1 + 4);
+		// Shank slot through the rear skin, then the pocket the head slides into.
+		hull() for (x = [xh, xh - slide])
+			translate([x, 0, z0 - 1]) cylinder(d = keyhole_shank_diameter, h = 1 + 1.6);
+		hull() for (x = [xh, xh - slide])
+			translate([x, 0, z0 + 1.6]) cylinder(d = keyhole_head_diameter, h = 2.4);
+	}
+}
+
+/** C-shaped clip on the chin edge for the USB cable; it grows from the bed. */
+module head_cable_clip() {
+	xb = head_cx + head_x / 2;
+	r = cable_clip_diameter / 2;
+	translate([xb + r + 0.8, head_y / 4, -head_rear_ext]) linear_extrude(6)
+		difference() {
+			union() {
+				circle(r = r + 1.6);
+				translate([-r - 1.4, -r - 1.6]) square([r + 1.4, 2 * r + 3.2]);
+			}
+			circle(r = r);
+			// Opening narrower than the cable, so it snaps in.
+			translate([0, -r * 0.4]) square([r + 2, r * 0.8]);
+		}
+}
+
+pen_holder_centre = [head_cx - head_x / 2 + pen_holder_diameter / 2 + 3,
+	head_y / 2 + pen_holder_diameter / 2 + 0.8];
+
+/** Tube beside the forehead, full height so it prints from the bed. */
+module head_pen_holder() {
+	translate([pen_holder_centre[0], pen_holder_centre[1], -head_rear_ext])
+		cylinder(d = pen_holder_diameter + 3.2, h = head_front + head_rear_ext - 1);
+}
+
+/** Bore of the pen tube, closed at the rear by a 1 mm floor. */
+module head_pen_bore() {
+	translate([pen_holder_centre[0], pen_holder_centre[1], -head_rear_ext + 1])
+		cylinder(d = pen_holder_diameter, h = head_front + head_rear_ext);
 }
 
 module head_pods() {
@@ -1179,8 +1417,11 @@ module head_usb() {
 /** Remove the head from the long sides below the front plate, exposing the bumper sides. */
 module head_side_openings() {
 	len = side_opening_length > 0 ? side_opening_length : 2 * cx;
-	translate([-side_opening_offset_up - len / 2, -head_y, -head_rear_ext - 1])
-		cube([len, 2 * head_y, height + head_rear_ext + 1]);
+	difference() {
+		translate([-side_opening_offset_up - len / 2, -head_y, -head_rear_ext - 1])
+			cube([len, 2 * head_y, height + head_rear_ext + 1]);
+		style_keep();
+	}
 }
 
 /** Vertical ribs on the top and bottom cavity walls; they crush slightly for a press fit. */
@@ -1226,19 +1467,32 @@ module head_keyring_slot() {
 module mochi_head() {
 	difference() {
 		union() {
-			head_solid(); head_pods(); head_visor();
-			head_ears(); head_top_accessory(); head_stand();
-			head_dome(); head_jaw(); head_wings();
+			if (e_style != "") style_body();
+			else {
+				head_solid(); head_visor();
+				head_ears(); head_top_accessory();
+				head_dome(); head_jaw(); head_wings();
+			}
+			head_pods(); head_stand();
+			if (enable_cable_clip) head_cable_clip();
+			if (enable_pen_holder) head_pen_holder();
 		}
-		if (!e_jaw) head_cheeks();
+		if (e_style != "") style_cuts();
+		else {
+			if (!e_jaw) head_cheeks();
+			head_ear_inner();
+			if (label_position == "fronte" || (label_position == "mento" && !e_jaw)) head_label();
+		}
 		if (enable_magnets) head_magnets();
-		if (label_position == "fronte" || (label_position == "mento" && !e_jaw)) head_label();
 		head_cavity();
 		head_window();
 		head_keyring_slot();
 		// A jaw covers the chin: engraving under it would leave sealed voids.
-		if (enable_grille && !e_jaw) head_grille();
+		if (enable_grille && !e_jaw && e_style == "") head_grille();
 		if (enable_usb) head_usb();
+		if (enable_tripod_nut) head_tripod_nut();
+		if (enable_wall_keyholes) head_wall_keyholes();
+		if (enable_pen_holder) head_pen_bore();
 		if (free_sides) head_side_openings();
 	}
 }
@@ -1278,10 +1532,10 @@ snap_side_list =
 	: snap_sides == "basso" ? [1]
 	: snap_sides == "entrambi" ? [-1, 1]
 	: [for (s = [-1, 1])
-		if (!(keyring_on && keyring_side == (s < 0 ? "top" : "bottom"))) s];
+		if (!(keyring_on && e_keyring_side == (s < 0 ? "top" : "bottom"))) s];
 
 for (s = snap_side_list)
-	assert(!(keyring_on && keyring_side == (s < 0 ? "top" : "bottom")),
+	assert(!(keyring_on && e_keyring_side == (s < 0 ? "top" : "bottom")),
 		"A snap tab and the bumper keyring are on the same side: use snap_sides = auto or move the keyring.");
 
 // The shell reaches this far behind the bumper so the snap hooks stay inside its outline
@@ -1327,6 +1581,763 @@ module head_part() {
 }
 
 // ----- end modules/head.scad -----
+// ----- begin modules/styles.scad -----
+// ==============================================================================
+// OTABOT - Sculpted head styles: full exterior redesigns selected by helmet_preset
+// @file modules/styles.scad
+// Bodies use TABS for indentation.
+// ==============================================================================
+//
+// The shell prints rear-down (screen side up), so every feature either grows straight
+// along Z from material below it or leans out at 45 degrees at most. Ornaments are
+// 0.4-0.8 mm reliefs or engravings on faces that print flat or vertical.
+
+style_names = ["tattico", "crt", "astro", "neko", "rugged",
+	"demone", "mostro", "steampunk", "arcade", "alieno",
+	"pinguino", "gufo", "latta", "ninja", "rana", "corsa", "cubo"];
+e_style = len([for (n = style_names) if (n == helmet_preset) n]) > 0 ? helmet_preset : "";
+
+// Shortcuts in global coordinates (top = -X).
+st_x0 = head_cx - head_x / 2;                // forehead edge
+st_x1 = head_cx + head_x / 2;                // chin edge
+st_y = head_y / 2;                           // side edge
+st_wt = -window_offset_up - window_height / 2 - e_window_bevel; // window top edge
+st_wb = -window_offset_up + window_height / 2 + e_window_bevel; // window bottom edge
+st_xf = (st_x0 + st_wt) / 2;                 // forehead band centre
+st_xc = (st_wb + st_x1) / 2;                 // chin band centre
+st_z0 = -head_rear_ext;
+st_relief = 0.6;                             // standard ornament depth/height
+
+/** Prism from z1 to z2 with a 45-degree chamfer of size c on its top edge (convex 2D child). */
+module bevel_extrude(z1, z2, c) {
+	cc = min(c, (z2 - z1) / 2);
+	hull() {
+		translate([0, 0, z1]) linear_extrude(z2 - z1 - cc) children();
+		translate([0, 0, z2 - epsilon]) linear_extrude(epsilon) offset(delta = -cc) children();
+	}
+}
+
+/**
+ * Shell body from a convex outline (local, centred on the head centre): small rear
+ * chamfer, front edge chamfered at 45 degrees or rounded with radius r, and an
+ * optional wider base flange that steps in at 45 degrees.
+ */
+module style_shell(r, round = false, flange = 0) {
+	steps = round ? 8 : 1;
+	translate([head_cx, 0, 0]) {
+		hull() {
+			translate([0, 0, st_z0]) linear_extrude(epsilon) offset(delta = -head_rear_chamfer) children();
+			translate([0, 0, st_z0 + head_rear_chamfer])
+				linear_extrude(head_front - r - st_z0 - head_rear_chamfer) children();
+			for (i = [1 : steps]) let(a = 90 * i / steps,
+					dz = round ? r * sin(a) : r, din = round ? r * (1 - cos(a)) : r)
+				translate([0, 0, head_front - r + dz - epsilon]) linear_extrude(epsilon)
+					offset(delta = -din) children();
+		}
+		if (flange > 0) hull() {
+			translate([0, 0, st_z0]) linear_extrude(3) offset(r = flange) children();
+			translate([0, 0, st_z0 + 3 + flange]) linear_extrude(epsilon) children();
+		}
+	}
+}
+
+/** Engraved ring following a rounded rectangle, w wide. */
+module rrect_ring(x, y, r, w) {
+	difference() { head_rrect(x, y, r); head_rrect(x - 2 * w, y - 2 * w, max(0.1, r - w)); }
+}
+
+/** Raised bezel around the screen window, chamfered at 45 degrees. */
+module window_bezel(w, h) {
+	translate([-window_offset_up, 0, 0])
+		bevel_extrude(head_front - 1, head_front + h, h)
+			head_rrect(window_height + 2 * (e_window_bevel + w), window_width + 2 * (e_window_bevel + w),
+				window_radius + e_window_bevel + w);
+}
+
+/* ---------- 1. Tattico: angular mecha / cyberpunk helmet ---------- */
+
+module tattico_outline() {
+	x = head_x / 2; y = st_y;
+	polygon([[-x - 3, -y * 0.45], [-x, -y + 7], [-x + 7, -y], [x - 5, -y], [x, -y + 5],
+		[x, y - 5], [x - 5, y], [-x + 7, y], [-x, y - 7], [-x - 3, y * 0.45]]);
+}
+
+module tattico_body() {
+	style_shell(2) tattico_outline();
+	// Eyelid visor: leans out over the screen at about 37 degrees, so it prints unsupported.
+	w = window_width + 2 * e_window_bevel + 4;
+	hull() {
+		translate([st_x0 + 3, -w / 2, head_front - 1]) cube([st_wt - st_x0 - 2, w, 1]);
+		translate([st_x0 + 4, -w / 2 + 2, head_front + 3.5]) cube([st_wt - st_x0 - 0.5, w - 4, 0.5]);
+	}
+	// Swept horns from the forehead corners, full height so they grow from the bed.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front - 1, 1.2)
+			polygon([[st_x0 + 4, s * (st_y - 9)], [st_x0 + 1, s * (st_y - 3)],
+				[st_x0 - 11, s * (st_y + 3)], [st_x0 - 9, s * (st_y - 1)]]);
+	// Cheek armour plates beside the chin, 0.8 mm proud.
+	for (s = [-1, 1])
+		translate([0, 0, head_front - 2]) linear_extrude(2.8)
+			polygon([[st_wb + 1, s * (window_width / 2 + 1)], [st_x1 - 4, s * (window_width / 2 - 4)],
+				[st_x1 - 4, s * (st_y - 4)], [st_wb + 1, s * (st_y - 2)]]);
+}
+
+module tattico_cuts() {
+	// Chevron vents on the chin plates.
+	for (s = [-1, 1], i = [0 : 2])
+		translate([st_xc - 1.5 + i * 1.6, s * (st_y - 9), head_front + 0.8 - st_relief])
+			linear_extrude(2) rotate(s * 35) square([0.8, 6], center = true);
+	// Panel line across the forehead.
+	translate([head_cx, 0, head_front - st_relief]) linear_extrude(2)
+		intersection() {
+			difference() { offset(delta = -3.5) tattico_outline(); offset(delta = -4.1) tattico_outline(); }
+			translate([-head_x / 2 - 5, -st_y]) square([st_wt - st_x0 + 4, 2 * st_y]);
+		}
+	// Status light dot on the chin.
+	translate([st_xc, 0, head_front - st_relief]) cylinder(d = 2.4, h = 2);
+}
+
+/* ---------- 2. CRT: retro monitor with a funnel bezel ---------- */
+
+module crt_outline() {
+	x = head_x / 2; y = st_y;
+	// Slightly wider at the chin, like a monitor sitting on its base.
+	rounded_polygon([[-x, -y + 1], [x, -y - 1], [x, y + 1], [-x, y - 1]], 4);
+}
+
+module crt_body() {
+	style_shell(3.5, round = true, flange = 2) crt_outline();
+	window_bezel(2.2, 0.8);
+	// Knurled tuning knobs on the chin, right side.
+	for (y = [st_y - 7, st_y - 15])
+		translate([st_xc, y, head_front - 1]) linear_extrude(2.4)
+			polygon([for (i = [0 : 47]) let(a = i * 7.5, r = i % 2 ? 2.7 : 3.1) [r * cos(a), r * sin(a)]]);
+}
+
+module crt_cuts() {
+	// Knob pointers.
+	for (y = [st_y - 7, st_y - 15])
+		translate([st_xc - 2.2, y - 0.3, head_front + 1.4 - st_relief]) cube([2.2, 0.6, 2]);
+	// Speaker grille on the chin, left side.
+	for (i = [-2 : 2])
+		translate([st_xc + i * 1.5, -st_y + 12, head_front - st_relief]) linear_extrude(2)
+			head_rrect(0.7, 14, 0.35);
+	// Cooling slots on the forehead.
+	for (i = [-3 : 3])
+		translate([st_xf, i * 4, head_front - st_relief]) linear_extrude(2)
+			head_rrect(st_wt - st_x0 - 5, 1.2, 0.6);
+	// Power light.
+	translate([st_xc, 0, head_front - st_relief]) cylinder(d = 2, h = 2);
+}
+
+/* ---------- 3. Astro: smooth sci-fi helmet with ear cups ---------- */
+
+module astro_outline() {
+	head_rrect(head_x, head_y, min(head_x, head_y) / 2);
+}
+
+astro_cup_d = 16;
+// Cup centre: outside the window so the screen stays clear.
+astro_cup_y = st_y + 2;
+
+module astro_body() {
+	style_shell(5, round = true) astro_outline();
+	window_bezel(1.6, 0.6);
+	// Ear cups: full-height columns on the sides, so they print from the bed. They
+	// interrupt the side openings over their width (see style_keep).
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front + 2.5, 1.5)
+			translate([-window_offset_up, s * astro_cup_y]) circle(d = astro_cup_d);
+	// Two little round ears on top.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front - 1.5, 1.5)
+			translate([st_x0 + 2, s * st_y * 0.45]) circle(d = 9);
+}
+
+module astro_cuts() {
+	// Concentric rings on the ear cups.
+	for (s = [-1, 1], d = [astro_cup_d - 4, astro_cup_d - 9])
+		translate([-window_offset_up, s * astro_cup_y, head_front + 2.5 - st_relief])
+			linear_extrude(2) difference() { circle(d = d); circle(d = d - 1.2); }
+	// Chin vents.
+	for (i = [-1 : 1])
+		translate([st_xc, i * 5, head_front - st_relief]) linear_extrude(2) head_rrect(1.2, 3.5, 0.6);
+}
+
+/* ---------- 4. Neko: chubby cyber-cat ---------- */
+
+module neko_outline() {
+	x = head_x / 2; y = st_y;
+	// Narrow forehead, chubby cheeks low down, then a softer chin.
+	rounded_polygon([[-x, -y + 2], [-x, y - 2], [x * 0.35, y + 3], [x, y], [x, -y], [x * 0.35, -y - 3]], 6);
+}
+
+neko_ear = [[0, -8], [0, 8], [-15, -3]];
+
+module neko_body() {
+	style_shell(2.5, round = true) neko_outline();
+	window_bezel(1.2, 0.6);
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front - 0.5, 1.5)
+			translate([st_x0 + 3, s * st_y * 0.55]) mirror([0, s < 0 ? 1 : 0]) polygon(neko_ear);
+}
+
+module neko_cuts() {
+	// Hollow inner ears, 0.6 mm deep.
+	for (s = [-1, 1])
+		translate([st_x0 + 3, s * st_y * 0.55, head_front - 0.5 - st_relief])
+			linear_extrude(2) mirror([0, s < 0 ? 1 : 0])
+				intersection() {
+					offset(delta = -3) polygon(neko_ear);
+					translate([-30, -15]) square([30 - 4, 30]);
+				}
+	// Three whiskers per side, fanning out from the muzzle.
+	for (s = [-1, 1], a = [-14, 0, 14])
+		translate([st_xc, s * 7, head_front - st_relief]) rotate(s * a) translate([0, s * 6])
+			linear_extrude(2) head_rrect(0.8, 11, 0.4);
+	// Little nose.
+	translate([st_xc - 1, 0, head_front - st_relief]) linear_extrude(2)
+		offset(r = 0.4) polygon([[-1.2, -1.6], [-1.2, 1.6], [1.2, 0]]);
+}
+
+/* ---------- 5. Rugged: field-gear case ---------- */
+
+rugged_corner = 11;
+
+module rugged_outline() {
+	head_rrect(head_x, head_y, 3);
+}
+
+module rugged_body() {
+	style_shell(1.5, flange = 2) rugged_outline();
+	// Corner bumpers, proud of the face and the sides, chamfered at 45 degrees.
+	for (sx = [-1, 1], sy = [-1, 1])
+		bevel_extrude(st_z0, head_front + 1.2, 1.8)
+			translate([head_cx + sx * (head_x / 2 - rugged_corner / 2 + 1.2), sy * (st_y - rugged_corner / 2 + 1.2)])
+				head_rrect(rugged_corner, rugged_corner, 3);
+	// Structural ribs on the forehead and chin edges, full height.
+	for (sx = [-1, 1], i = [-2 : 2])
+		bevel_extrude(st_z0, head_front - 2, 0.8)
+			translate([head_cx + sx * (head_x / 2 + 0.6), i * 4]) square([2.4, 1.6], center = true);
+	// Raised nameplate on the chin.
+	bevel_extrude(head_front - 1, head_front + 0.6, 0.6)
+		translate([st_xc, 0]) head_rrect(st_x1 - st_wb - 5, window_width * 0.55, 1.5);
+}
+
+module rugged_cuts() {
+	// Recessed hex socket screws in the corner bumpers.
+	for (sx = [-1, 1], sy = [-1, 1])
+		translate([head_cx + sx * (head_x / 2 - rugged_corner / 2 + 1.2), sy * (st_y - rugged_corner / 2 + 1.2),
+				head_front + 1.2 - st_relief]) {
+			cylinder(d = 4.6, h = 2);
+			translate([0, 0, -0.8]) cylinder(d = 2.2, h = 2, $fn = 6);
+		}
+	// Grip grooves on the nameplate.
+	for (i = [-1 : 1])
+		translate([st_xc + i * 1.8, 0, head_front + 0.6 - st_relief]) linear_extrude(2)
+			head_rrect(0.8, window_width * 0.4, 0.4);
+}
+
+/* ---------- 6. Demone: faceted demon helmet with swept horns ---------- */
+
+module demone_outline() {
+	x = head_x / 2; y = st_y;
+	polygon([[-x, -y + 5], [-x + 5, -y], [x - 2, -y], [x + 5, 0], [x - 2, y], [-x + 5, y], [-x, y - 5]]);
+}
+
+/** Chain of hulled circles: a curved horn or stalk from convex pieces, each bevelled. */
+module bevel_chain(z1, z2, c, points, d) {
+	for (i = [0 : len(points) - 2])
+		bevel_extrude(z1, z2, c)
+			hull() { translate(points[i]) circle(d = d[i]); translate(points[i + 1]) circle(d = d[i + 1]); }
+}
+
+module demone_body() {
+	style_shell(2) demone_outline();
+	for (s = [-1, 1])
+		bevel_chain(st_z0, head_front - 1, 1,
+			[[st_x0 + 4, s * (st_y - 6)], [st_x0 - 3, s * (st_y - 2)],
+				[st_x0 - 10, s * (st_y - 3)], [st_x0 - 16, s * (st_y - 8)]], [8, 6, 4, 1.2]);
+	// V brow ridge above the screen, 0.8 mm proud.
+	for (s = [-1, 1])
+		bevel_extrude(head_front - 1, head_front + 0.8, 0.6)
+			hull() {
+				translate([st_wt - 1.5, 0]) circle(d = 2.4);
+				translate([st_wt - 5, s * (window_width / 2)]) circle(d = 2.4);
+			}
+	// Two fangs pointing up from the chin.
+	for (s = [-1, 1])
+		bevel_extrude(head_front - 1, head_front + 0.8, 0.5)
+			polygon([[st_wb + 4, s * 3], [st_wb + 4, s * 7], [st_wb + 0.5, s * 5]]);
+}
+
+module demone_cuts() {
+	// Claw-mark slashes on the chin.
+	for (s = [-1, 1], i = [0 : 2])
+		translate([st_xc + 1.5, s * (st_y - 6 - i * 2.2), head_front - st_relief]) linear_extrude(2)
+			rotate(s * 20) square([5, 0.8], center = true);
+}
+
+/* ---------- 7. Mostro: chubby little monster with paws ---------- */
+
+module mostro_outline() {
+	head_rrect(head_x, head_y + 2, 14);
+}
+
+module mostro_body() {
+	style_shell(3, round = true) mostro_outline();
+	window_bezel(1.2, 0.6);
+	// Mismatched ears: a pointy one and a round one.
+	bevel_extrude(st_z0, head_front - 1, 1.5)
+		polygon([[st_x0 + 4, st_y * 0.25], [st_x0 + 4, st_y * 0.85], [st_x0 - 11, st_y * 0.75]]);
+	bevel_extrude(st_z0, head_front - 1, 1.5)
+		translate([st_x0 + 1, -st_y * 0.55]) circle(d = 10);
+	// Three tufts between the ears.
+	for (i = [-1 : 1])
+		bevel_extrude(st_z0, head_front - 2, 1)
+			translate([st_x0 - 1.5 + abs(i), i * 3.5 - 1]) circle(d = 4);
+	// Paws on the chin edge, grown from the bed.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front * 0.45, 1.2) translate([st_x1, s * st_y * 0.55]) hull() {
+			head_rrect(6, 11, 3);
+			for (t = [-1 : 1]) translate([2.5, t * 3.4]) circle(d = 3.4);
+		}
+}
+
+module mostro_cuts() {
+	// Zig-zag teeth line on the chin.
+	translate([st_xc, 0, head_front - st_relief]) linear_extrude(2)
+		for (i = [-3 : 2]) hull() {
+			translate([i % 2 == 0 ? 0.9 : -0.9, i * 2.4]) circle(d = 0.8);
+			translate([i % 2 == 0 ? -0.9 : 0.9, (i + 1) * 2.4]) circle(d = 0.8);
+		}
+	// Freckles.
+	for (s = [-1, 1], p = [[0, 0], [1.8, 1.4], [1.8, -1.4]])
+		translate([st_xc + p[0], s * (st_y - 6) + p[1], head_front - st_relief]) cylinder(d = 1.2, h = 2);
+}
+
+/* ---------- 8. Steampunk: riveted boiler with gears and pipes ---------- */
+
+module gear2d(d, teeth) {
+	difference() {
+		union() {
+			circle(d = d - 1.6);
+			for (i = [0 : teeth - 1]) rotate(i * 360 / teeth) translate([d / 2 - 1, 0]) square([2, 1.4], center = true);
+		}
+		circle(d = d * 0.3);
+	}
+}
+
+module steampunk_outline() {
+	head_rrect(head_x, head_y, 4);
+}
+
+module steampunk_body() {
+	style_shell(1.2, flange = 1.5) steampunk_outline();
+	window_bezel(1.6, 0.8);
+	// Rivets along both side edges of the face plate.
+	for (i = [0 : 9], s = [-1, 1])
+		translate([st_x0 + 3 + i * (head_x - 6) / 9, s * (st_y - 2.2), head_front - 1])
+			cylinder(d1 = 2, d2 = 1, h = 1.6);
+	// Meshing gears on the forehead.
+	g = st_wt - st_x0 - 1;
+	translate([st_xf, -window_width / 4, head_front - 1]) linear_extrude(1.8) gear2d(g, 12);
+	translate([st_xf, -window_width / 4 + g - 0.8, head_front - 1]) linear_extrude(1.8)
+		rotate(15) gear2d(g - 2, 10);
+	// Carry handle on top: an arch drawn in plane, so it prints standing.
+	bevel_extrude(st_z0, head_front * 0.5, 0.8)
+		difference() {
+			translate([st_x0 + 1, 0]) head_rrect(14, 22, 5);
+			translate([st_x0 + 3.5, 0]) head_rrect(14, 16, 3);
+		}
+	// Steam pipe along the chin edge.
+	bevel_extrude(st_z0, head_front - 1, 1.4)
+		translate([st_x1 + 0.8, 0]) head_rrect(3.2, head_y - 8, 1.6);
+}
+
+module steampunk_cuts() {
+	// Pressure gauge on the chin.
+	translate([st_xc, window_width / 4, head_front - st_relief]) linear_extrude(2) {
+		difference() { circle(d = 8); circle(d = 6.8); }
+		rotate(-40) translate([-0.3, 0]) square([0.6, 3]);
+	}
+	// Vent slats on the chin.
+	for (i = [-2 : 2])
+		translate([st_xc + i * 1.5, -window_width / 4, head_front - st_relief]) linear_extrude(2)
+			head_rrect(0.7, 9, 0.35);
+}
+
+/* ---------- 9. Arcade: cabinet with marquee and control deck ---------- */
+
+module arcade_outline() {
+	x = head_x / 2; y = st_y;
+	rounded_polygon([[-x - 2, -y], [-x - 2, y], [x, y + 1.5], [x, -y - 1.5]], 1.5);
+}
+
+module arcade_body() {
+	style_shell(1.2) arcade_outline();
+	// Marquee: leans out over the screen, under 45 degrees.
+	w = head_y - 2;
+	hull() {
+		translate([st_x0 - 1, -w / 2, head_front - 1]) cube([st_wt - st_x0 + 1, w, 1]);
+		translate([st_x0 - 1, -w / 2, head_front + 4.5]) cube([st_wt - st_x0 + 4, w, 0.5]);
+	}
+	// Side rails framing the screen.
+	for (s = [-1, 1])
+		bevel_extrude(head_front - 1, head_front + 1.5, 0.8)
+			translate([head_cx, s * (st_y - 1)]) square([head_x - 2, 2], center = true);
+	// Control deck on the chin, ramping up towards the player.
+	hull() {
+		translate([st_wb + 1, -window_width / 2, head_front - 1]) cube([st_x1 - st_wb - 2, window_width, 1]);
+		translate([st_x1 - 4, -window_width / 2, head_front + 1.5]) cube([3, window_width, 0.5]);
+	}
+	// Joystick and buttons.
+	translate([st_xc + 1, -window_width / 4, head_front + 1]) {
+		cylinder(d = 1.6, h = 2.5);
+		translate([0, 0, 2.5]) cylinder(d1 = 3.2, d2 = 1.6, h = 0.8);
+	}
+	for (i = [0 : 2])
+		translate([st_xc + 1 + (i == 1 ? -1.5 : 0.8), window_width / 8 + i * 3.2, head_front + 1])
+			cylinder(d1 = 2.8, d2 = 2.2, h = 1.4);
+}
+
+module arcade_cuts() {
+	// Marquee light panels.
+	for (i = [-1 : 1])
+		translate([st_xf, i * 9, head_front + 5 - st_relief]) linear_extrude(2) head_rrect(2.4, 6, 1.2);
+}
+
+/* ---------- 10. Alieno: organic alien head with antennae ---------- */
+
+module alieno_outline() {
+	x = head_x / 2; y = st_y;
+	// Big rounded cranium narrowing to the chin.
+	hull() {
+		translate([-x + y + 2, 0]) scale([1, 1.08]) circle(r = y + 1);
+		translate([x - 8, 0]) head_rrect(16, head_y - 4, 8);
+	}
+}
+
+module alieno_body() {
+	style_shell(5, round = true) alieno_outline();
+	window_bezel(1.4, 0.6);
+	// Antennae with ball tips, drawn in plane and grown from the bed.
+	for (s = [-1, 1]) {
+		bevel_chain(st_z0, head_front * 0.55, 0.8,
+			[[st_x0 + 6, s * 8], [st_x0 - 4, s * 11], [st_x0 - 10, s * 16]], [3, 2.4, 2]);
+		bevel_extrude(st_z0, head_front * 0.55, 1.5) translate([st_x0 - 10, s * 16]) circle(d = 6);
+	}
+	// Cheek pores on both sides of the chin.
+	for (s = [-1, 1])
+		bevel_extrude(head_front - 1, head_front + 1.2, 1.2)
+			translate([st_xc - 1, s * (st_y - 7)]) circle(d = 7);
+}
+
+module alieno_cuts() {
+	for (s = [-1, 1])
+		translate([st_xc - 1, s * (st_y - 7), head_front + 1.2 - st_relief]) cylinder(d = 3, h = 2);
+	// Spots on the cranium.
+	for (p = [[0, 0, 2.4], [1.5, 4, 1.6], [1.5, -4, 1.6]])
+		translate([st_xf + p[0], p[1], head_front - st_relief]) cylinder(d = p[2], h = 2);
+}
+
+/* ---------- 11. Pinguino: penguin with a face mask and beak ---------- */
+
+module pinguino_outline() {
+	x = head_x / 2; y = st_y;
+	hull() {
+		translate([-x + y, 0]) circle(r = y);
+		translate([x - 6, 0]) head_rrect(12, head_y + 3, 6);
+	}
+}
+
+module pinguino_body() {
+	style_shell(4, round = true) pinguino_outline();
+	// Heart-shaped face mask around the screen, 0.6 mm proud.
+	bevel_extrude(head_front - 1, head_front + 0.6, 0.6)
+		translate([-window_offset_up, 0]) hull() {
+			for (s = [-1, 1]) translate([-window_height / 2 + 2, s * window_width / 4]) circle(d = window_width / 2 + 4);
+			translate([window_height / 2 + 3, 0]) circle(d = 6);
+		}
+	// Beak on the chin, rising at 45 degrees.
+	hull() {
+		translate([st_xc - 1, 0, head_front - 1]) linear_extrude(1) polygon([[-2.5, -4], [-2.5, 4], [3.5, 0]]);
+		translate([st_xc - 1, 0, head_front + 1.5]) linear_extrude(0.4) polygon([[-1.2, -1.6], [-1.2, 1.6], [1.6, 0]]);
+	}
+	// Flippers at the chin corners, grown from the bed.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front - 2, 1.2)
+			hull() {
+				translate([st_x1 - 10, s * (st_y + 0.5)]) circle(d = 5);
+				translate([st_x1 - 2, s * (st_y + 4)]) circle(d = 2.5);
+			}
+}
+
+module pinguino_cuts() {
+	// Rosy cheek dots.
+	for (s = [-1, 1])
+		translate([st_xc - 2, s * (st_y - 6), head_front - st_relief]) cylinder(d = 3.5, h = 2);
+}
+
+/* ---------- 12. Gufo: owl with ear tufts and big eye rings ---------- */
+
+module gufo_outline() {
+	x = head_x / 2; y = st_y;
+	rounded_polygon([[-x, -y], [-x - 3, 0], [-x, y], [x - 4, y + 1], [x + 2, 0], [x - 4, -y - 1]], 5);
+}
+
+module gufo_body() {
+	style_shell(2.5, round = true) gufo_outline();
+	// Double eye ring around the screen.
+	window_bezel(1.0, 0.6);
+	window_bezel(3.2, 0.3);
+	// Ear tufts: three feathers on each forehead corner.
+	for (s = [-1, 1], i = [0 : 2])
+		bevel_extrude(st_z0, head_front - 1 - i, 1)
+			hull() {
+				translate([st_x0 + 4, s * (st_y - 5 - i * 2.5)]) circle(d = 4);
+				translate([st_x0 - 9 + i * 2.5, s * (st_y + 1 - i * 3)]) circle(d = 1.4);
+			}
+	// Beak pointing down from the window edge.
+	bevel_extrude(head_front - 1, head_front + 1.2, 1)
+		polygon([[st_wb - 0.5, -3], [st_wb - 0.5, 3], [st_wb + 5, 0]]);
+}
+
+module gufo_cuts() {
+	// Feather chevrons on the chin.
+	for (r = [0 : 1], i = [-2 : 2])
+		translate([st_xc + 1 + r * 2.4, i * 4 + r * 2, head_front - st_relief]) linear_extrude(2)
+			for (s = [-1, 1]) hull() { circle(d = 0.7); translate([-1.2, s * 1.4]) circle(d = 0.7); }
+}
+
+/* ---------- 13. Latta: classic tin-toy robot ---------- */
+
+module latta_outline() {
+	head_rrect(head_x, head_y, 2);
+}
+
+module latta_body() {
+	style_shell(1.2, flange = 1) latta_outline();
+	window_bezel(1.8, 0.8);
+	// Bolt ears: stacked discs on the side corners of the forehead.
+	for (s = [-1, 1]) translate([st_xf, s * (st_y + 1.5)]) {
+		bevel_extrude(st_z0, head_front - 1, 0.8) circle(d = 8);
+		bevel_extrude(st_z0, head_front + 1, 0.8) circle(d = 5);
+	}
+	// Antenna bolt on top, ending in a ball drawn in plane.
+	bevel_extrude(st_z0, head_front * 0.5, 0.6) {
+		translate([st_x0 - 7, -1]) square([8, 2]);
+		translate([st_x0 - 8, 0]) circle(d = 5);
+	}
+	// Rivets in the four corners of the face.
+	for (sx = [-1, 1], sy = [-1, 1])
+		translate([head_cx + sx * (head_x / 2 - 3), sy * (st_y - 3), head_front - 1])
+			cylinder(d1 = 2.2, d2 = 1.2, h = 1.6);
+}
+
+module latta_cuts() {
+	// Mouth grille: a grid of square holes.
+	for (i = [-3 : 3], j = [0 : 1])
+		translate([st_xc - 1 + j * 2.4, i * 2.6, head_front - st_relief]) linear_extrude(2) square(1.4, center = true);
+}
+
+/* ---------- 14. Ninja: masked face with a knotted headband ---------- */
+
+module ninja_outline() {
+	x = head_x / 2; y = st_y;
+	rounded_polygon([[-x, -y + 3], [-x + 3, -y], [x - 6, -y], [x, -y + 8], [x, y - 8], [x - 6, y], [-x + 3, y], [-x, y - 3]], 4);
+}
+
+module ninja_body() {
+	style_shell(2) ninja_outline();
+	// Headband across the forehead, 0.8 mm proud, with a metal plate.
+	bevel_extrude(head_front - 1, head_front + 0.8, 0.5)
+		translate([st_xf, 0]) square([st_wt - st_x0 - 3, head_y - 2], center = true);
+	bevel_extrude(head_front - 1, head_front + 1.4, 0.6)
+		translate([st_xf, 0]) head_rrect(st_wt - st_x0 - 4, 14, 1.5);
+	// Knot tails flying from one side, grown from the bed.
+	for (a = [0, 1])
+		bevel_extrude(st_z0, head_front - 3 - a, 1)
+			hull() {
+				translate([st_xf, st_y - 1]) circle(d = 4);
+				translate([st_xf - 5 + a * 9, st_y + 9 - a * 2]) circle(d = 2);
+			}
+	// Face mask over the chin, 0.6 mm proud.
+	bevel_extrude(head_front - 1, head_front + 0.6, 0.5)
+		translate([head_cx, 0]) intersection() {
+			offset(delta = -1.5) ninja_outline();
+			translate([st_wb - head_cx + 1, -st_y]) square([head_x, head_y]);
+		}
+}
+
+module ninja_cuts() {
+	// Plate emblem and mask folds.
+	translate([st_xf, 0, head_front + 1.4 - st_relief]) linear_extrude(2)
+		for (a = [45, -45]) rotate(a) square([0.7, 6], center = true);
+	for (i = [0 : 2])
+		translate([st_xc + i * 2, 0, head_front + 0.6 - st_relief]) linear_extrude(2)
+			head_rrect(0.7, window_width * (0.7 - i * 0.15), 0.35);
+}
+
+/* ---------- 15. Rana: frog with eye domes ---------- */
+
+module rana_outline() {
+	x = head_x / 2; y = st_y;
+	hull() {
+		translate([-x + 8, 0]) head_rrect(16, head_y - 2, 8);
+		translate([x - 10, 0]) head_rrect(20, head_y + 4, 10);
+	}
+}
+
+module rana_body() {
+	style_shell(3, round = true) rana_outline();
+	window_bezel(1.0, 0.6);
+	// Eye domes on the forehead corners, full height with a raised pupil ring.
+	for (s = [-1, 1]) translate([st_x0 + 2, s * (st_y - 5)]) {
+		bevel_extrude(st_z0, head_front + 1.5, 2) circle(d = 13);
+		bevel_extrude(head_front, head_front + 2.3, 0.6) circle(d = 6);
+	}
+}
+
+module rana_cuts() {
+	// Wide smile and two nostrils.
+	translate([st_xc + 1, 0, head_front - st_relief]) linear_extrude(2)
+		intersection() {
+			difference() { scale([0.45, 1]) circle(d = head_y - 6); scale([0.45, 1]) circle(d = head_y - 7.6); }
+			translate([0, -head_y]) square(2 * head_y);
+		}
+	for (s = [-1, 1])
+		translate([st_xc - 3, s * 2, head_front - st_relief]) cylinder(d = 1.2, h = 2);
+}
+
+/* ---------- 16. Corsa: racing helmet with cap brim, rear wing and splitter ---------- */
+
+module corsa_outline() {
+	head_rrect(head_x, head_y + 2, 12);
+}
+
+module corsa_body() {
+	style_shell(5, round = true) corsa_outline();
+	window_bezel(1.4, 0.6);
+	// Cap brim over the screen: wide, leaning out at 40 degrees, rounded ends.
+	w = head_y - 2;
+	hull() {
+		translate([st_x0 + 4, 0, head_front - 1]) linear_extrude(1)
+			translate([(st_wt - st_x0 - 4) / 2, 0]) head_rrect(st_wt - st_x0 - 4, w, 4);
+		translate([st_x0 + 5, 0, head_front + 4]) linear_extrude(0.6)
+			translate([(st_wt - st_x0 - 1) / 2, 0]) head_rrect(st_wt - st_x0 - 1, w + 2, 5);
+	}
+	// Rear wing on two posts above the forehead, drawn in plane so it prints standing.
+	// Separate pieces: bevel_extrude hulls its child, which would fill the gap under the wing.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, st_z0 + 7, 0.8) translate([st_x0 - 9, s * (st_y * 0.55) - 1]) square([10, 2]);
+	bevel_extrude(st_z0, st_z0 + 7, 0.8) translate([st_x0 - 12, -st_y - 1]) square([3.4, 2 * st_y + 2]);
+	// Wing end plates.
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, st_z0 + 11, 1)
+			translate([st_x0 - 13, s * (st_y + 1) - 1]) square([7, 2]);
+	// Front splitter along the chin, with turned-up side fins.
+	bevel_extrude(st_z0, st_z0 + 4, 0.8)
+		translate([st_x1 - 1, -st_y - 2]) square([3.4, 2 * st_y + 4]);
+	for (s = [-1, 1])
+		bevel_extrude(st_z0, head_front * 0.5, 1)
+			translate([st_x1 - 7, s * (st_y + 2) - 1]) square([9, 2]);
+	// Roundel for a race number or sticker on the chin, 0.6 mm proud.
+	bevel_extrude(head_front - 1, head_front + 0.6, 0.6)
+		translate([st_xc, st_y - 8]) circle(d = 9);
+}
+
+module corsa_cuts() {
+	// Louvres on the crown, angled like air intakes.
+	for (s = [-1, 1], i = [0 : 3])
+		translate([st_xf, s * (6 + i * 2.2), head_front - st_relief]) linear_extrude(2)
+			rotate(s * 25) head_rrect(st_wt - st_x0 - 6, 0.8, 0.4);
+	// Centre stripe on the crown.
+	translate([st_xf, 0, head_front - st_relief]) linear_extrude(2) head_rrect(st_wt - st_x0 - 4, 2.4, 1.2);
+	// Roundel ring.
+	translate([st_xc, st_y - 8, head_front + 0.6 - st_relief]) linear_extrude(2)
+		difference() { circle(d = 7.6); circle(d = 6.8); }
+	// Panel line across the chin.
+	translate([st_xc, -st_y / 3, head_front - st_relief]) linear_extrude(2) head_rrect(0.7, st_y, 0.35);
+}
+
+/* ---------- 17. Cubo: soft rounded cube with a cap brim, no ornaments ---------- */
+
+module cubo_outline() {
+	head_rrect(head_x, head_y + 4, 13);
+}
+
+module cubo_body() {
+	// Very soft front edge and a clean, deep face recess around the screen.
+	style_shell(6, round = true) cubo_outline();
+	// Cap brim: a thick, soft band across the forehead that leans out over the screen,
+	// built from stacked rounded slices so every step stays under 45 degrees.
+	w = head_y - 4;
+	d = st_wt - st_x0 - 2;
+	steps = 6;
+	for (i = [0 : steps - 1]) hull()
+		for (j = [i, i + 1]) let(t = j / steps)
+			translate([st_x0 + 2 + d / 2 + 3 * t, 0, head_front - 1 + 4 * t])
+				linear_extrude(epsilon) head_rrect(d + 2 * t - 2 * t * t, w - 3 * t * t, 3 + 2 * t);
+}
+
+module cubo_cuts() {
+	// Recessed face frame: a shallow step around the window.
+	translate([-window_offset_up, 0, head_front - 0.8])
+		linear_extrude(2) head_rrect(window_height + 2 * e_window_bevel + 4,
+			window_width + 2 * e_window_bevel + 4, window_radius + e_window_bevel + 2);
+}
+
+/* ---------- Dispatch ---------- */
+
+module style_body() {
+	if (e_style == "tattico") tattico_body();
+	else if (e_style == "crt") crt_body();
+	else if (e_style == "astro") astro_body();
+	else if (e_style == "neko") neko_body();
+	else if (e_style == "rugged") rugged_body();
+	else if (e_style == "demone") demone_body();
+	else if (e_style == "mostro") mostro_body();
+	else if (e_style == "steampunk") steampunk_body();
+	else if (e_style == "arcade") arcade_body();
+	else if (e_style == "alieno") alieno_body();
+	else if (e_style == "pinguino") pinguino_body();
+	else if (e_style == "gufo") gufo_body();
+	else if (e_style == "latta") latta_body();
+	else if (e_style == "ninja") ninja_body();
+	else if (e_style == "rana") rana_body();
+	else if (e_style == "corsa") corsa_body();
+	else if (e_style == "cubo") cubo_body();
+}
+
+module style_cuts() {
+	if (e_style == "tattico") tattico_cuts();
+	else if (e_style == "crt") crt_cuts();
+	else if (e_style == "astro") astro_cuts();
+	else if (e_style == "neko") neko_cuts();
+	else if (e_style == "rugged") rugged_cuts();
+	else if (e_style == "demone") demone_cuts();
+	else if (e_style == "mostro") mostro_cuts();
+	else if (e_style == "steampunk") steampunk_cuts();
+	else if (e_style == "arcade") arcade_cuts();
+	else if (e_style == "alieno") alieno_cuts();
+	else if (e_style == "pinguino") pinguino_cuts();
+	else if (e_style == "gufo") gufo_cuts();
+	else if (e_style == "latta") latta_cuts();
+	else if (e_style == "ninja") ninja_cuts();
+	else if (e_style == "rana") rana_cuts();
+	else if (e_style == "corsa") corsa_cuts();
+	else if (e_style == "cubo") cubo_cuts();
+}
+
+/** Regions the side openings must leave in place (features that grow from the bed). */
+module style_keep() {
+	if (e_style == "astro")
+		for (s = [-1, 1])
+			translate([-window_offset_up, s * astro_cup_y, st_z0 - 2])
+				cylinder(d = astro_cup_d + 0.2, h = head_front + 10);
+}
+// ----- end modules/styles.scad -----
 
 // ---------- Part dispatch ----------
 if (!enable_mochi_head)
@@ -1343,8 +2354,8 @@ else if (!head_separate)
 else if (part == "bumper")
 	bumper_part();
 else if (part == "head") {
-	if (e_visor || e_jaw)
-		// Rear-down: visor or jaw would stick into the bed if printed face-down.
+	if (e_visor || e_jaw || e_style != "")
+		// Rear-down: visor, jaw or sculpted reliefs would stick into the bed if printed face-down.
 		translate([0, 0, head_rear_ext]) head_part();
 	else
 		// Face-down: the front plate lies on the bed, the open rear faces up.
