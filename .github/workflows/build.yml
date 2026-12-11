@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install OpenSCAD
-        run: sudo apt-get update && sudo apt-get install -y openscad
+        run: (sudo apt-get update || true) && sudo apt-get install -y openscad
 
       - name: Run distribution build
         run: python build.py
